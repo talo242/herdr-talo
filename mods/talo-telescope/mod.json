@@ -1,0 +1,1 @@
+{ "place": "none", "title": "Telescope", "overlay": { "kind": "popup", "at": "top", "offset": 60, "width": 0.8, "height": 0.75 } }
