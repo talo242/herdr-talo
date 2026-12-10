@@ -6,10 +6,12 @@ Changes panels; pane headers with Claude Code context use; a status bar with Cla
 vim-style `ctrl-h/j/k/l` navigation across lists, panes and Neovim splits; a `cmd-p`
 telescope picker and a `cmd-k` leader menu.
 
+![talo: Bots with Pokémon faces, a working Claude Code pane and the Changes panel](preview.png)
+
 ## Install
 
 ```sh
-git clone https://github.com/<you>/herdr-talo && cd herdr-talo
+git clone https://github.com/talo242/herdr-talo && cd herdr-talo
 ./install.sh --keys --portraits
 herdr-app do layout.switch '{"name":"talo"}'
 ```
