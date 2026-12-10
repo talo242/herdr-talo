@@ -24,7 +24,8 @@ Left to right, top to bottom (sizes at zoom 1):
     traffic lights (`titlebar: none`, `traffic_lights: [12, 16]`).
   - **Bots** (weight 1, min 31): numbered heading `1 Bots ⌄` with a `+`. Each
     bot is a 46 px rounded portrait, its name, an optional machine badge
-    (`build-box`) and a status line: `working…` in `working` blue, `N needs    you` in `blocked` amber, `idle · 3m` / `asleep` in `idle` grey, plus
+    (`build-box`) and a status line: `working…` in `working` blue, `N needs you` in `blocked` amber (`done` green when the news is only a
+    finished, unread chat), `idle · 3m` / `asleep` in `idle` grey, plus
     ` · next Mon 09:00` when scheduled. Its chats (the space's tabs) are
     indented rows under it with age and a status dot or spinner. The selected chat has a
     `selected` background.
