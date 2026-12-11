@@ -1,4 +1,4 @@
-# Herdr Bots — a Herdr layout
+# Herdr Bots: your new friendly work companions
 
 A keyboard-driven layout for the [Herdr](https://herdr.dev) desktop app: a sidebar with
 **Bots** (permanent, pictured agent spaces), Spaces and Agents; a tab bar with Files and
