@@ -1,4 +1,4 @@
-# talo — a Herdr layout
+# Poke Agents — a Herdr layout
 
 A keyboard-driven layout for the [Herdr](https://herdr.dev) desktop app: a sidebar with
 **Bots** (permanent, pictured agent spaces), Spaces and Agents; a tab bar with Files and
@@ -6,14 +6,14 @@ Changes panels; pane headers with Claude Code context use; a status bar with Cla
 vim-style `ctrl-h/j/k/l` navigation across lists, panes and Neovim splits; a `cmd-p`
 telescope picker and a `cmd-k` leader menu.
 
-![talo: Bots with Pokémon faces, a working Claude Code pane and the Changes panel](preview.png)
+![Poke Agents: Bots with Pokémon faces, a working Claude Code pane and the Changes panel](preview.png)
 
 ## Install
 
 ```sh
 git clone https://github.com/talo242/herdr-talo && cd herdr-talo
 ./install.sh --keys --portraits
-herdr-app do layout.switch '{"name":"talo"}'
+herdr-app do layout.switch '{"name":"poke-agents"}'
 ```
 
 - `--keys` merges `keys.json` into yours (your existing bindings win; clashes are listed).

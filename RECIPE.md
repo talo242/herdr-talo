@@ -1,4 +1,4 @@
-# talo
+# Poke Agents
 
 A keyboard-first Herdr layout for living with many agents. The sidebar's top
 section is **Bots**: permanent, named agents with Pokémon faces whose
@@ -10,7 +10,7 @@ list and pane sits on one navigation ring: `ctrl-h/j/k/l` walks it (through
 Neovim splits too), `ctrl-w` and `cmd-k` open Neovim-style window and leader
 menus, `cmd-p` opens a Telescope-style finder.
 
-![talo](preview.png)
+![Poke Agents](preview.png)
 
 ## What you see
 
@@ -97,7 +97,7 @@ Left to right, top to bottom (sizes at zoom 1):
 
 ## Built from
 
-- **Layout** `layouts/talo.json` (cloned from `main`): root row (`canvas`,
+- **Layout** `layouts/poke-agents.json` (cloned from `main`): root row (`canvas`,
   `titlebar: none`) → `sidebar` column [`brand` talo-chrome, `sidebar-lists`
   column [`bots` talo-bots, `spaces` talo-spaces, `agents` talo-agents],
   `sidebar-footer` talo-chrome `{footer: true}`] + `work` column [`tabs`
@@ -156,7 +156,7 @@ Left to right, top to bottom (sizes at zoom 1):
 
 - `herdr-app check` passes for every `mods/talo-*` folder, and
   `node --test mods/talo-bots/lib.test.mjs` passes.
-- `layout.switch {name: "talo"}` shows the sidebar with Bots, Spaces and Agents, the tab bar,
+- `layout.switch {name: "poke-agents"}` shows the sidebar with Bots, Spaces and Agents, the tab bar,
   a framed pane with its header, and the status bar, with no `layout.error`.
 - Adding a bot with `+` writes it to `bots.json`; clicking it opens a space
   running `claude` in `~/.herdr/bots/<id>`, and its face turns Determined

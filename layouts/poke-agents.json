@@ -1,5 +1,6 @@
 {
   "id": "root",
+  "title": "Poke Agents",
   "cloned_from": {
     "name": "main",
     "version": "0.1.13"

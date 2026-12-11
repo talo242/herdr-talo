@@ -1,5 +1,5 @@
 #!/bin/sh
-# Install the talo layout and its mods into the Herdr app's home.
+# Install the Poke Agents layout and its mods into the Herdr app's home.
 #
 #   ./install.sh              copy layouts/, mods/talo-*, themes/ (never touches keys.json)
 #   ./install.sh --keys       also merge keys.json: adds missing bindings, keeps yours, lists clashes
@@ -27,7 +27,7 @@ command -v rsync >/dev/null || { echo "install.sh needs rsync." >&2; exit 1; }
 
 copy() {
   mkdir -p "$DEST/layouts" "$DEST/themes" "$DEST/mods"
-  cp "$SRC/layouts/talo.json" "$DEST/layouts/talo.json"
+  cp "$SRC/layouts/poke-agents.json" "$DEST/layouts/poke-agents.json"
   cp "$SRC/themes/tokyonight.json" "$DEST/themes/tokyonight.json"
   for mod in "$SRC"/mods/talo-*/; do
     name=$(basename "$mod")
@@ -45,17 +45,17 @@ merge_keys() {
   clashes=$(jq -r --slurpfile mine "$DEST/keys.json" '
     to_entries[] as $s | $s.value | to_entries[]
     | select(($mine[0][$s.key] // {})[.key] != null and ($mine[0][$s.key][.key] != .value))
-    | "  \($s.key) \(.key): yours \($mine[0][$s.key][.key] | tojson), talo \(.value | tojson)"' "$SRC/keys.json")
+    | "  \($s.key) \(.key): yours \($mine[0][$s.key][.key] | tojson), Poke Agents \(.value | tojson)"' "$SRC/keys.json")
   cp "$DEST/keys.json" "$DEST/keys.json.before-talo"
   # Theirs first, then yours on top: your existing bindings win.
   jq -s '.[0] * .[1]' "$SRC/keys.json" "$DEST/keys.json.before-talo" > "$DEST/keys.json.tmp"
   mv "$DEST/keys.json.tmp" "$DEST/keys.json"
   echo "keys.json: merged (backup in keys.json.before-talo)"
-  [ -z "$clashes" ] || printf 'Kept your binding where talo wanted the key:\n%s\n' "$clashes"
+  [ -z "$clashes" ] || printf 'Kept your binding where Poke Agents wanted the key:\n%s\n' "$clashes"
 }
 
 copy
-echo "Installed the talo layout and $(ls -d "$SRC"/mods/talo-*/ | wc -l | tr -d ' ') mods into $DEST"
+echo "Installed the Poke Agents layout and $(ls -d "$SRC"/mods/talo-*/ | wc -l | tr -d ' ') mods into $DEST"
 [ $KEYS = 0 ] || merge_keys
 [ $PORTRAITS = 0 ] || sh "$DEST/mods/talo-bots/portraits/fetch.sh"
 
