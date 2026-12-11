@@ -1,4 +1,4 @@
-# Poke Agents
+# Herdr Bots
 
 A keyboard-first Herdr layout for living with many agents. The sidebar's top
 section is **Bots**: permanent, named agents with Pokémon faces whose
@@ -10,7 +10,7 @@ list and pane sits on one navigation ring: `ctrl-h/j/k/l` walks it (through
 Neovim splits too), `ctrl-w` and `cmd-k` open Neovim-style window and leader
 menus, `cmd-p` opens a Telescope-style finder.
 
-![Poke Agents](preview.png)
+![Herdr Bots](preview.png)
 
 ## What you see
 
@@ -43,17 +43,17 @@ Left to right, top to bottom (sizes at zoom 1):
   - **Body** (8 px padding): the active tab's panes as cards (8 px gap,
     radius 10, `background` fill, 1 px `border`, 1 px `accent` when focused,
     framed even when alone). Terminal padding is 14 × 12. Each pane has a 30 px
-    `talo-pane` header: window number badge (accent when focused), program
+    `herdr-bots-pane` header: window number badge (accent when focused), program
     icon, agent or title, folder (dim), and for Claude Code a context meter
     (bar + %, amber past half) and status spinner. Split, zoom and close
     buttons appear on hover.
   - **Right panel** (368 px, 280–900, hidden by default): a stack with
-    `talo-files` (lazy tree + read-only preview of the focused pane's folder)
-    and `talo-changes` (changed files with +/− counts, a diff, commit box).
-  - **Status bar** (28 px, `talo-status`): machine, branch, agent count with
+    `herdr-bots-files` (lazy tree + read-only preview of the focused pane's folder)
+    and `herdr-bots-changes` (changed files with +/− counts, a diff, commit box).
+  - **Status bar** (28 px, `herdr-bots-status`): machine, branch, agent count with
     `· N needs you` in amber. On the right: the Claude 5-hour and weekly usage bars
     with reset times, and the palette hint `⌘⇧; commands`.
-  - **talo-nav** (0 px block): invisible; it receives the navigation keys.
+  - **herdr-bots-nav** (0 px block): invisible; it receives the navigation keys.
 
 ## How it behaves
 
@@ -87,30 +87,30 @@ Left to right, top to bottom (sizes at zoom 1):
   split right, `ctrl-x` split down, `ctrl-t` new tab, `tab` switches source:
   files, grep, agents, spaces). `cmd-shift-f` opens it on grep (rg, smart case).
 - **`ctrl-tab` / `ctrl-shift-tab`**: cycle the 5 most recently focused
-  agents in a switcher window (`talo-recent-agents`); releasing ctrl picks.
+  agents in a switcher window (`herdr-bots-recent-agents`); releasing ctrl picks.
 - **Other keys**: `cmd-]` / `cmd-[` next/prev agent, `cmd-shift-]` /
   `cmd-shift-[` tabs, `cmd-alt-]` / `cmd-alt-[` spaces, `cmd-1..9` tab,
   `ctrl-1..9` space, `cmd-d` / `cmd-shift-d` split, `cmd-shift-enter` zoom,
   `cmd-b` sidebar, `cmd-shift-p` or `cmd-shift-;` palette.
-- **Usage**: clicking the status bar's usage opens `talo-claude-usage`, a
+- **Usage**: clicking the status bar's usage opens `herdr-bots-claude-usage`, a
   popup with both windows, reset times and when the data was last updated.
 
 ## Built from
 
-- **Layout** `layouts/poke-agents.json` (cloned from `main`): root row (`canvas`,
-  `titlebar: none`) → `sidebar` column [`brand` talo-chrome, `sidebar-lists`
-  column [`bots` talo-bots, `spaces` talo-spaces, `agents` talo-agents],
-  `sidebar-footer` talo-chrome `{footer: true}`] + `work` column [`tabs`
+- **Layout** `layouts/herdr-bots.json` (cloned from `main`): root row (`canvas`,
+  `titlebar: none`) → `sidebar` column [`brand` herdr-bots-chrome, `sidebar-lists`
+  column [`bots` herdr-bots, `spaces` herdr-bots-spaces, `agents` herdr-bots-agents],
+  `sidebar-footer` herdr-bots-chrome `{footer: true}`] + `work` column [`tabs`
   (shipped tabs), `work-body` row [`main` `{tab: "active"}` with the pane
-  style above and header `talo-pane`, `panel` column → `panel-body` stack
-  [`files` talo-files, `changes` talo-changes]], `status` talo-status, `nav`
-  talo-nav (0 px)]. Layout node ids (`sidebar`, `bots`, `spaces`, `agents`,
+  style above and header `herdr-bots-pane`, `panel` column → `panel-body` stack
+  [`files` herdr-bots-files, `changes` herdr-bots-changes]], `status` herdr-bots-status, `nav`
+  herdr-bots-nav (0 px)]. Layout node ids (`sidebar`, `bots`, `spaces`, `agents`,
   `panel`, `panel-body`) are read by the mods, so keep them.
-- **Mods**: `talo-chrome`, `talo-agents`, `talo-spaces`, `talo-files`,
-  `talo-changes`, `talo-pane`, `talo-status` are clones of shipped mods
+- **Mods**: `herdr-bots-chrome`, `herdr-bots-agents`, `herdr-bots-spaces`, `herdr-bots-files`,
+  `herdr-bots-changes`, `herdr-bots-pane`, `herdr-bots-status` are clones of shipped mods
   (`workspace-chrome`, `agents`, `spaces`, `files`, `changes`, `pane`,
-  `workspace-status`). Original: `talo-bots`, `talo-nav`, `talo-window`,
-  `talo-leader`, `talo-telescope`, `talo-recent-agents`, `talo-claude-usage`.
+  `workspace-status`). Original: `herdr-bots`, `herdr-bots-nav`, `herdr-bots-window`,
+  `herdr-bots-leader`, `herdr-bots-telescope`, `herdr-bots-recent-agents`, `herdr-bots-claude-usage`.
   `ring.js` (the shared navigation order, built from the layout ids) is copied into
   each mod that needs it, because mods can't import across folders.
 - **Shared state**: `bots.spaces` (bot id → space id), `bots.chat`,
@@ -123,8 +123,8 @@ Left to right, top to bottom (sizes at zoom 1):
 - **Programs**: `git` (files, changes, spaces), `rg` (telescope grep), `hc`
   (bots, nav, telescope), `rsync` (moving a bot between machines), `nvim`
   `--remote-expr` over `~/.local/state/herdr-nvim/<pid>.sock`.
-- **Claude usage**: `mods/talo-claude-usage/tap.sh` is a Claude Code
-  `statusLine` command. It writes `data/talo-claude-usage/usage.json` (rate
+- **Claude usage**: `mods/herdr-bots-claude-usage/tap.sh` is a Claude Code
+  `statusLine` command. It writes `data/herdr-bots-claude-usage/usage.json` (rate
   limits) and `context/<HC_TERMINAL_ID>.json` (context use), then prints
   `cship`'s line, or a plain one if `cship` isn't installed. Needs `jq`.
 - **Art**: PMDCollab SpriteCollab portraits for Pokémon 1–151 (Normal,
@@ -135,14 +135,14 @@ Left to right, top to bottom (sizes at zoom 1):
 
 ## Watch out
 
-- Mod names appear in code: `talo-nav` and `talo-window` list the lists by
-  mod name (`kbd.<mod>`), and `keys.json` targets `talo-nav.*` and
-  `talo-telescope.*`. Rename a mod and you must update all of these.
+- Mod names appear in code: `herdr-bots-nav` and `herdr-bots-window` list the lists by
+  mod name (`kbd.<mod>`), and `keys.json` targets `herdr-bots-nav.*` and
+  `herdr-bots-telescope.*`. Rename a mod and you must update all of these.
 - Herdr does not hot-reload symlinked mod folders: copy them (`install.sh`,
   `--watch` while editing).
 - Without the portraits, bots fall back to their `picture` (an image path)
   or an initial.
-- `talo-status/usage.js` is a copy of `talo-claude-usage/usage.js`; keep
+- `herdr-bots-status/usage.js` is a copy of `herdr-bots-claude-usage/usage.js`; keep
   them in sync.
 - The Neovim integration is optional, but without it `ctrl-h/j/k/l` inside
   nvim leaves the pane instead of moving between splits.
@@ -154,9 +154,9 @@ Left to right, top to bottom (sizes at zoom 1):
 
 ## Done when
 
-- `herdr-app check` passes for every `mods/talo-*` folder, and
-  `node --test mods/talo-bots/lib.test.mjs` passes.
-- `layout.switch {name: "poke-agents"}` shows the sidebar with Bots, Spaces and Agents, the tab bar,
+- `herdr-app check` passes for every `mods/herdr-bots*` folder, and
+  `node --test mods/herdr-bots/lib.test.mjs` passes.
+- `layout.switch {name: "herdr-bots"}` shows the sidebar with Bots, Spaces and Agents, the tab bar,
   a framed pane with its header, and the status bar, with no `layout.error`.
 - Adding a bot with `+` writes it to `bots.json`; clicking it opens a space
   running `claude` in `~/.herdr/bots/<id>`, and its face turns Determined

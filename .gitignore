@@ -1,6 +1,6 @@
 # Written by Herdr into every mod folder
 gpui-kit.d.ts
 jsconfig.json
-# Fetched by mods/talo-bots/portraits/fetch.sh (CC BY-NC, not redistributed here)
-mods/talo-bots/portraits/[0-9]*/
+# Fetched by mods/herdr-bots/portraits/fetch.sh (CC BY-NC, not redistributed here)
+mods/herdr-bots/portraits/[0-9]*/
 .DS_Store

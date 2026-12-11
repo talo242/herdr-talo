@@ -1,7 +1,7 @@
 #!/bin/sh
-# Install the Poke Agents layout and its mods into the Herdr app's home.
+# Install the Herdr Bots layout and its mods into the Herdr app's home.
 #
-#   ./install.sh              copy layouts/, mods/talo-*, themes/ (never touches keys.json)
+#   ./install.sh              copy layouts/, mods/herdr-bots*, themes/ (never touches keys.json)
 #   ./install.sh --keys       also merge keys.json: adds missing bindings, keeps yours, lists clashes
 #   ./install.sh --portraits  also download the bots' Pokémon faces (CC BY-NC, ~2 MB, needs curl)
 #   ./install.sh --watch      copy again whenever a file here changes (for editing this repo)
@@ -27,9 +27,9 @@ command -v rsync >/dev/null || { echo "install.sh needs rsync." >&2; exit 1; }
 
 copy() {
   mkdir -p "$DEST/layouts" "$DEST/themes" "$DEST/mods"
-  cp "$SRC/layouts/poke-agents.json" "$DEST/layouts/poke-agents.json"
+  cp "$SRC/layouts/herdr-bots.json" "$DEST/layouts/herdr-bots.json"
   cp "$SRC/themes/tokyonight.json" "$DEST/themes/tokyonight.json"
-  for mod in "$SRC"/mods/talo-*/; do
+  for mod in "$SRC"/mods/herdr-bots*/; do
     name=$(basename "$mod")
     # --delete drops files removed here; Herdr's own files and fetched portraits stay.
     rsync -a --delete \
@@ -45,22 +45,22 @@ merge_keys() {
   clashes=$(jq -r --slurpfile mine "$DEST/keys.json" '
     to_entries[] as $s | $s.value | to_entries[]
     | select(($mine[0][$s.key] // {})[.key] != null and ($mine[0][$s.key][.key] != .value))
-    | "  \($s.key) \(.key): yours \($mine[0][$s.key][.key] | tojson), Poke Agents \(.value | tojson)"' "$SRC/keys.json")
-  cp "$DEST/keys.json" "$DEST/keys.json.before-talo"
+    | "  \($s.key) \(.key): yours \($mine[0][$s.key][.key] | tojson), Herdr Bots \(.value | tojson)"' "$SRC/keys.json")
+  cp "$DEST/keys.json" "$DEST/keys.json.before-herdr-bots"
   # Theirs first, then yours on top: your existing bindings win.
-  jq -s '.[0] * .[1]' "$SRC/keys.json" "$DEST/keys.json.before-talo" > "$DEST/keys.json.tmp"
+  jq -s '.[0] * .[1]' "$SRC/keys.json" "$DEST/keys.json.before-herdr-bots" > "$DEST/keys.json.tmp"
   mv "$DEST/keys.json.tmp" "$DEST/keys.json"
-  echo "keys.json: merged (backup in keys.json.before-talo)"
-  [ -z "$clashes" ] || printf 'Kept your binding where Poke Agents wanted the key:\n%s\n' "$clashes"
+  echo "keys.json: merged (backup in keys.json.before-herdr-bots)"
+  [ -z "$clashes" ] || printf 'Kept your binding where Herdr Bots wanted the key:\n%s\n' "$clashes"
 }
 
 copy
-echo "Installed the Poke Agents layout and $(ls -d "$SRC"/mods/talo-*/ | wc -l | tr -d ' ') mods into $DEST"
+echo "Installed the Herdr Bots layout and $(ls -d "$SRC"/mods/herdr-bots*/ | wc -l | tr -d ' ') mods into $DEST"
 [ $KEYS = 0 ] || merge_keys
-[ $PORTRAITS = 0 ] || sh "$DEST/mods/talo-bots/portraits/fetch.sh"
+[ $PORTRAITS = 0 ] || sh "$DEST/mods/herdr-bots/portraits/fetch.sh"
 
 if command -v herdr-app >/dev/null; then
-  for mod in "$DEST"/mods/talo-*/; do herdr-app check "$mod" >/dev/null 2>&1 || echo "check failed: $mod" >&2; done
+  for mod in "$DEST"/mods/herdr-bots*/; do herdr-app check "$mod" >/dev/null 2>&1 || echo "check failed: $mod" >&2; done
 fi
 
 if [ $WATCH = 1 ]; then
